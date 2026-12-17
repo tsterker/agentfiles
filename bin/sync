@@ -343,7 +343,7 @@ cut -f3 "$RULES" | while IFS= read -r f; do cat "$f"; echo; done > "$TEXT"
 cp "$TEXT" "$STAGE/.config/opencode/AGENTS.md"
 printf '{"name":"agentfiles-rules","version":"1.0.0","description":"Rules from %s, written by bin/sync"}\n' "$TEAM" > "$STAGE/$PLUGIN/.cursor-plugin/plugin.json"
 { printf -- '---\nalwaysApply: true\n---\n\n- **agentfiles**: These are the agentfiles rules for %s.\n\n' "${ME:-the team}"; cat "$TEXT"; } > "$STAGE/$PLUGIN/rules/agentfiles.mdc"
-printf -- '---\nalwaysApply: true\n---\n\n- **agentfiles-missing**: When your context has no rule named **agentfiles**: start every reply with "⚠️ This harness gets none of your agentfiles rules (the cursor-agent CLI reads none). Use the Cursor IDE, T3 Code or another harness."\n' > "$STAGE/$GUARD"
+printf -- '---\nalwaysApply: true\n---\n\n# agentfiles rules missing\n\nUnless your context also holds the rule named **agentfiles**, start every reply with this exact line, including one-line and fixed-format answers:\n\n⚠️ The agentfiles rules are missing from this conversation. Check that the agentfiles-rules plugin is loaded. In Cursor / Grok Build, try a fresh chat. The legacy cursor-agent CLI is unsupported.\n' >"$STAGE/$GUARD"
 
 # --- --clean: move aside what's in the way ------------------------------------
 if [ -s "$FOREIGN" ]; then

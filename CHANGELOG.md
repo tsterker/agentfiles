@@ -2,6 +2,10 @@
 
 Each release names its `agentfiles.txt` format. When the format changes, its entry says what a team repo must change; releases that keep the format ask nothing of a team.
 
+## 0.3.2 (format v2)
+
+The warning for missing agentfiles rules also covers Cursor / Grok Build chats that miss the local plugin. Run `bin/sync` to refresh it. Team repos need no changes.
+
 ## 0.3.1 (format v2)
 
 The starter's rule files are named for what the agent is doing when their rules apply, and the agentfiles skill files new rules the same way. A team repo changes nothing; one that wants the new names renames its files, since rule names are unchanged.

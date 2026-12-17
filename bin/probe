@@ -81,7 +81,7 @@ fail=0
 verdict() {   # verdict <label> <word> <rule|skill>
   local f=$OUT/${1//[:\/]/_}
   if grep -q "$2" "$f" 2>/dev/null; then echo ok
-  elif [ "$1/$3" = cursor-agent/rule ] && grep -q "agentfiles rules" "$f" 2>/dev/null; then echo warns
+  elif [ "$1/$3" = cursor-agent/rule ] && grep -Fq "The agentfiles rules are missing" "$f" 2>/dev/null; then echo warns
   elif grep -q UNKNOWN "$f" 2>/dev/null; then echo MISS
   else echo "no answer"; fi
 }
